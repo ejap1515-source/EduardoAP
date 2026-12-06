@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Panamá | Tu futuro empieza aquí</title>
+  <meta name="description" content="Micrositio interactivo para motivar a jóvenes de secundaria a estudiar carreras STEM e Informática en Panamá. Incluye universidades, quiz vocacional y recursos para empezar." />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="STEM Panamá | Tu futuro en ciencia y tecnología" />
+  <meta property="og:description" content="Descubre carreras STEM e Informática en Panamá. Quiz vocacional, universidades y recursos para jóvenes de secundaria." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="STEM Panamá | Tu futuro empieza aquí" />
+  <meta name="twitter:description" content="Micrositio para motivar a jóvenes de secundaria a estudiar STEM e Informática en Panamá." />
+
+  <!-- Favicon (simple SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F4C81'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='%2300C2A8'>S</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a3559;
+      --accent: #00c2a8;
+      --accent-2: #ff6b35;
+      --bg: #f7fafc;
+      --text: #1a202c;
+      --text-light: #2d3748;       /* Mejor contraste WCAG AA */
+      --text-muted: #4a5568;      /* Mejor contraste WCAG AA */
+      --white: #ffffff;
+      --card-shadow: 0 10px 30px rgba(15, 76, 129, 0.08);
+      --radius: 16px;
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.25; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+
+    /* ========== NAV ========== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15,76,129,0.08);
+      transition: box-shadow 0.3s;
+    }
+    .nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.05rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-weight: 500; font-size: 0.84rem; color: var(--text-muted);
+      transition: color var(--transition); position: relative; padding: 0.25rem 0;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--primary); }
+    .nav-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -4px;
+      height: 2px; background: var(--accent); border-radius: 2px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+      border: none; cursor: pointer; transition: all var(--transition);
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,76,129,0.25); }
+    .btn-accent { background: var(--accent); color: #00332c; }
+    .btn-accent:hover { background: #00a890; transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: white; }
+    .menu-toggle {
+      display: none; background: none; border: none; font-size: 1.6rem;
+      cursor: pointer; color: var(--primary); z-index: 1001; padding: 0.25rem;
+    }
+
+    /* Mobile menu improvements */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: flex; flex-direction: column; position: fixed;
+        top: 0; right: -100%; width: min(300px, 85%); height: 100vh;
+        background: white; padding: 5rem 1.75rem 2rem;
+        gap: 0.4rem; box-shadow: -10px 0 40px rgba(0,0,0,0.12);
+        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 999;
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a {
+        font-size: 1.05rem; padding: 0.75rem 0.5rem;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .nav-links a.active::after { display: none; }
+      .nav-links a.active { color: var(--primary); font-weight: 600; }
+      .menu-toggle { display: block; }
+      .menu-overlay {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+        opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 998;
+      }
+      .menu-overlay.visible { opacity: 1; visibility: visible; }
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 140px 0 90px;
+      background: linear-gradient(135deg, #0f4c81 0%, #0a3559 50%, #06243d 100%);
+      color: white; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,194,168,0.25) 0%, transparent 70%);
+      top: -150px; right: -100px; border-radius: 50%;
+    }
+    .hero::after {
+      content: ''; position: absolute; width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 70%);
+      bottom: -100px; left: -50px; border-radius: 50%;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.12); padding: 0.4rem 0.9rem;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 500;
+      margin-bottom: 1.2rem; backdrop-filter: blur(4px);
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; margin-bottom: 1.2rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.15rem; opacity: 0.92; margin-bottom: 2rem; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .hero-card {
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 24px;
+      padding: 2rem; width: 100%; max-width: 380px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-item { background: rgba(255,255,255,0.08); border-radius: 14px; padding: 1.1rem; text-align: center; }
+    .stat-item strong { display: block; font-size: 1.7rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .stat-item span { font-size: 0.82rem; opacity: 0.9; }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 90px 0; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 3.5rem; }
+    .section-header .tag {
+      display: inline-block; background: rgba(0,194,168,0.12); color: #007a6a;
+      font-weight: 600; font-size: 0.85rem; padding: 0.35rem 0.9rem;
+      border-radius: 999px; margin-bottom: 0.8rem;
+    }
+    .section-header h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); color: var(--primary); margin-bottom: 0.8rem; }
+    .section-header p { color: var(--text-light); font-size: 1.05rem; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ========== WHY ========== */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .why-card {
+      background: var(--white); border-radius: var(--radius); padding: 1.8rem;
+      box-shadow: var(--card-shadow); transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(15,76,129,0.06);
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(15,76,129,0.12); }
+    .why-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.1rem;
+    }
+    .why-card:nth-child(1) .why-icon { background: rgba(0,194,168,0.15); }
+    .why-card:nth-child(2) .why-icon { background: rgba(15,76,129,0.12); }
+    .why-card:nth-child(3) .why-icon { background: rgba(255,107,53,0.15); }
+    .why-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--primary); }
+    .why-card p { color: var(--text-light); font-size: 0.95rem; }
+
+    /* ========== HERO IMAGE ========== */
+    .hero-img {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border: 2px solid rgba(255,255,255,0.15);
+      display: block;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ========== CAREERS INFOGRAPHIC ========== */
+    .careers-infographic {
+      max-width: 920px;
+      margin: 0 auto 2.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(15,76,129,0.08);
+      background: white;
+    }
+    .careers-infographic img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ========== CAREERS ========== */
+    .careers { background: linear-gradient(180deg, #f0f7ff 0%, var(--bg) 100%); }
+    .careers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin-bottom: 2rem; }
+    .career-card {
+      background: var(--white); border-radius: var(--radius); padding: 1.6rem;
+      box-shadow: var(--card-shadow); border-top: 4px solid var(--accent);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .career-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(15,76,129,0.14);
+      border-top-color: var(--primary);
+    }
+    .career-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .career-card p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.9rem; }
+    .career-tag {
+      display: inline-block; background: rgba(0,194,168,0.12); color: #007a6a;
+      font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: 999px;
+    }
+
+    /* ========== ITSE HIGHLIGHT ========== */
+    .itse-highlight {
+      background: linear-gradient(135deg, #0f4c81 0%, #0a3559 100%);
+      border-radius: 20px; padding: 2.2rem; color: white;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+      margin-top: 1rem; box-shadow: 0 16px 40px rgba(15,76,129,0.25);
+    }
+    .itse-highlight h3 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+    .itse-highlight p { opacity: 0.92; font-size: 0.98rem; margin-bottom: 1rem; max-width: 560px; }
+    .itse-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .itse-badge {
+      background: rgba(0,194,168,0.2); color: #7dffeb; font-size: 0.8rem;
+      font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 999px;
+    }
+    .itse-highlight .btn-accent { font-size: 0.9rem; }
+
+    /* ========== UNIVERSITIES ========== */
+    .uni-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; justify-content: center; }
+    .uni-tab {
+      padding: 0.55rem 1.15rem; border-radius: 999px; border: 2px solid #e2e8f0;
+      background: white; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      transition: all 0.2s; color: var(--text-muted);
+    }
+    .uni-tab.active, .uni-tab:hover { border-color: var(--primary); background: var(--primary); color: white; }
+    
+    .career-filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; justify-content: center; }
+    .career-filter-tab {
+      padding: 0.4rem 0.9rem; border-radius: 999px; border: 1.5px solid #e2e8f0;
+      background: #f8fafc; font-weight: 500; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.2s; color: var(--text-muted);
+    }
+    .career-filter-tab.active, .career-filter-tab:hover {
+      border-color: var(--accent); background: rgba(0,194,168,0.12); color: #007a6a;
+    }
+
+    .uni-list { display: flex; flex-direction: column; gap: 1rem; }
+    .uni-card {
+      background: white; border-radius: 14px; border: 1px solid rgba(15,76,129,0.1);
+      box-shadow: var(--card-shadow); overflow: hidden; transition: opacity 0.3s;
+    }
+    .uni-card details { width: 100%; }
+    .uni-card summary {
+      padding: 1.2rem 1.4rem; cursor: pointer; font-weight: 600; font-size: 1.05rem;
+      color: var(--primary); display: flex; align-items: center; justify-content: space-between;
+      list-style: none; background: #f8fafc; transition: background 0.2s;
+    }
+    .uni-card summary:hover { background: #f0f7ff; }
+    .uni-card summary::-webkit-details-marker { display: none; }
+    .uni-card summary::after { content: "＋"; font-size: 1.2rem; color: var(--accent); font-weight: 700; }
+    .uni-card details[open] summary::after { content: "−"; }
+    .uni-body { padding: 1.4rem 1.6rem 1.6rem; border-top: 1px solid #eef2f6; }
+    .uni-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .uni-badge {
+      font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: 999px;
+      background: rgba(15,76,129,0.08); color: var(--primary);
+    }
+    .uni-badge.public { background: rgba(0,194,168,0.15); color: #007a6a; }
+    .uni-badge.private { background: rgba(255,107,53,0.12); color: #c44d1a; }
+    .uni-body p { font-size: 0.92rem; color: var(--text-light); margin-bottom: 1rem; }
+    .uni-body h4 { font-size: 0.95rem; color: var(--primary); margin: 1.1rem 0 0.5rem; }
+    .uni-body ul { margin: 0 0 0.8rem 1.2rem; font-size: 0.9rem; color: var(--text-light); }
+    .uni-body li { margin-bottom: 0.25rem; }
+    .uni-note { font-size: 0.85rem; color: #4a5568; font-style: italic; margin-top: 0.8rem; }
+
+    /* ========== VIDEO ========== */
+    .video-section { background: var(--primary-dark); color: white; }
+    .video-section .section-header h2 { color: white; }
+    .video-section .section-header p { color: rgba(255,255,255,0.85); }
+    .video-wrapper {
+      position: relative; max-width: 800px; margin: 0 auto; border-radius: 20px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); background: #000; aspect-ratio: 16/9;
+    }
+    .video-wrapper video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000;
+    }
+    .video-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0a3559, #06243d); gap: 1rem;
+      text-align: center; padding: 2rem;
+    }
+    .play-btn {
+      width: 80px; height: 80px; border-radius: 50%; background: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+      color: #00332c; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; border: none;
+    }
+    .play-btn:hover { transform: scale(1.08); box-shadow: 0 0 30px rgba(0,194,168,0.5); }
+    .video-note { font-size: 0.9rem; opacity: 0.8; margin-top: 1rem; text-align: center; }
+
+    /* ========== QUIZ ========== */
+    .quiz-box {
+      background: var(--white); border-radius: 24px; padding: 2.5rem;
+      box-shadow: var(--card-shadow); max-width: 720px; margin: 0 auto;
+      border: 1px solid rgba(15,76,129,0.08);
+    }
+    .quiz-progress { height: 8px; background: #e2e8f0; border-radius: 999px; margin-bottom: 1.8rem; overflow: hidden; }
+    .quiz-progress-bar {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--primary));
+      width: 0%; transition: width 0.45s ease; border-radius: 999px;
+    }
+    .quiz-question {
+      font-size: 1.25rem; font-weight: 600; color: var(--primary);
+      margin-bottom: 1.5rem; transition: opacity 0.3s, transform 0.3s;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.8rem; }
+    .quiz-option {
+      padding: 1rem 1.2rem; border: 2px solid #e2e8f0; border-radius: 12px;
+      cursor: pointer; transition: all 0.22s; font-weight: 500; background: #f8fafc;
+      position: relative;
+    }
+    .quiz-option:hover { border-color: var(--accent); background: rgba(0,194,168,0.06); }
+    .quiz-option.selected {
+      border-color: var(--primary); background: rgba(15,76,129,0.1);
+      box-shadow: 0 0 0 3px rgba(15,76,129,0.15);
+    }
+    .quiz-option.selected::after {
+      content: "✓"; position: absolute; right: 1.1rem; top: 50%;
+      transform: translateY(-50%); color: var(--primary); font-weight: 700;
+    }
+    .quiz-result { text-align: center; display: none; }
+    .quiz-result.active { display: block; animation: fadeUp 0.45s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .quiz-result h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 0.6rem; }
+    .quiz-result p { color: var(--text-light); margin-bottom: 1.3rem; line-height: 1.65; }
+    .result-badge {
+      display: inline-block; background: linear-gradient(135deg, var(--accent), #00a890);
+      color: #00332c; font-weight: 700; padding: 0.6rem 1.4rem; border-radius: 999px;
+      margin-bottom: 1.1rem; font-size: 1.1rem;
+    }
+    .quiz-cta {
+      margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid #e2e8f0;
+    }
+    .quiz-cta p { font-size: 0.95rem; margin-bottom: 0.9rem; color: var(--text-light); }
+    .quiz-loading {
+      text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 1rem;
+    }
+    .quiz-loading .spinner {
+      width: 36px; height: 36px; border: 3px solid #e2e8f0;
+      border-top-color: var(--accent); border-radius: 50%;
+      margin: 0 auto 1rem; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonials { background: #f0f7ff; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .testi-card {
+      background: white; border-radius: var(--radius); padding: 1.7rem;
+      box-shadow: var(--card-shadow); border: 1px solid rgba(15,76,129,0.06);
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"'; position: absolute; top: 1rem; right: 1.3rem;
+      font-size: 3rem; color: rgba(0,194,168,0.2); font-family: Georgia, serif; line-height: 1;
+    }
+    .testi-text { font-size: 0.95rem; color: var(--text-light); margin-bottom: 1.2rem; line-height: 1.6; }
+    .testi-author { font-weight: 600; color: var(--primary); font-size: 0.92rem; }
+    .testi-role { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ========== RESOURCES ========== */
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+    .resource-card {
+      background: white; border-radius: 14px; padding: 1.5rem;
+      box-shadow: var(--card-shadow); border: 1px solid rgba(15,76,129,0.08);
+      transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column;
+    }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(15,76,129,0.12); }
+    .resource-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .resource-card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 0.4rem; }
+    .resource-card p { font-size: 0.88rem; color: var(--text-light); margin-bottom: 1rem; flex-grow: 1; }
+    .resource-card a {
+      font-size: 0.88rem; font-weight: 600; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .resource-card a:hover { color: var(--primary); }
+
+    /* ========== START ========== */
+    .start-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .start-card {
+      background: var(--white); border-radius: var(--radius); padding: 2rem 1.6rem;
+      text-align: center; box-shadow: var(--card-shadow); border: 1px solid rgba(15,76,129,0.06);
+    }
+    .start-num {
+      width: 48px; height: 48px; background: var(--primary); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.2rem; margin: 0 auto 1.2rem;
+    }
+    .start-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 0.6rem; }
+    .start-card p { font-size: 0.92rem; color: var(--text-light); }
+
+    /* ========== CTA ========== */
+    .cta { padding: 80px 0; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; text-align: center; }
+    .cta h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 1rem; }
+    .cta p { opacity: 0.92; max-width: 560px; margin: 0 auto 2rem; font-size: 1.1rem; }
+
+    /* ========== FOOTER ========== */
+    footer { background: #06243d; color: rgba(255,255,255,0.8); padding: 2.5rem 0 1.5rem; font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .footer-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: white; font-size: 1.15rem; }
+    .footer-note { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.2rem; text-align: center; font-size: 0.82rem; opacity: 0.75; }
+
+    /* ========== BACK TO TOP ========== */
+    .back-to-top {
+      position: fixed; bottom: 1.6rem; right: 1.6rem; z-index: 900;
+      width: 48px; height: 48px; border-radius: 50%; background: var(--primary);
+      color: white; border: none; font-size: 1.3rem; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(15,76,129,0.3);
+      opacity: 0; visibility: hidden; transform: translateY(12px);
+      transition: all 0.3s ease;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero { padding: 120px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2.2rem; }
+      .hero p { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-card { max-width: 340px; margin: 0 auto; padding: 1.5rem; }
+      .why-grid, .start-grid, .testi-grid { grid-template-columns: 1fr; }
+      .itse-highlight { grid-template-columns: 1fr; text-align: center; }
+      .itse-highlight p { margin-inline: auto; }
+      .itse-badges { justify-content: center; }
+      section { padding: 70px 0; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 110px 0 60px; }
+      .hero h1 { font-size: 1.9rem; }
+      .quiz-box { padding: 1.5rem; }
+      .stat-item strong { font-size: 1.4rem; }
+      .back-to-top { bottom: 1.2rem; right: 1.2rem; width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay for mobile menu -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo">STEM<span>Panamá</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#por-que" data-section="por-que">¿Por qué STEM?</a></li>
+        <li><a href="#carreras" data-section="carreras">Carreras</a></li>
+        <li><a href="#universidades" data-section="universidades">Universidades</a></li>
+        <li><a href="#video" data-section="video">Video</a></li>
+        <li><a href="#quiz" data-section="quiz">Quiz</a></li>
+        <li><a href="#testimonios" data-section="testimonios">Voces del sector</a></li>
+        <li><a href="#historias" data-section="historias">Historias reales</a></li>
+        <li><a href="#recursos" data-section="recursos">Recursos</a></li>
+        <li><a href="#empezar" data-section="empezar">Cómo empezar</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">🚀 Para jóvenes de secundaria en Panamá</div>
+        <h1>Tu futuro en <span>ciencia y tecnología</span> empieza hoy</h1>
+        <p>
+          Panamá necesita más talento en STEM e Informática. 
+          Descubre por qué estas carreras pueden cambiar tu vida y el futuro del país.
+        </p>
+        <div class="hero-actions">
+          <a href="#quiz" class="btn btn-accent">Haz el quiz vocacional</a>
+          <a href="#universidades" class="btn btn-outline" style="border-color: white; color: white;">Ver universidades</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          src="img_hero.png"
+          alt="Tu futuro en ciencia y tecnología empieza hoy — jóvenes panameños y datos de demanda STEM"
+          class="hero-img reveal"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- POR QUÉ -->
+  <section id="por-que">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">La oportunidad</span>
+        <h2>¿Por qué estudiar STEM en Panamá?</h2>
+        <p>El país se está transformando digitalmente y necesita jóvenes que lideren ese cambio.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">📈</div>
+          <h3>Alta demanda laboral</h3>
+          <p>Los sectores de tecnología requieren unos <strong>6.000 profesionales al año</strong>. Actualmente existe un déficit cercano a 3.000 porque solo se gradúa aproximadamente la mitad (datos 2025 de ITSE y Observatorio de Empleabilidad del Mitradel).</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">💰</div>
+          <h3>Mejores salarios y empleabilidad</h3>
+          <p>El sector tecnológico ofrece salarios competitivos. En el ITSE, alrededor del <strong>80 % de los egresados</strong> se inserta en el mercado laboral formal (datos institucionales 2024-2025).</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🌍</div>
+          <h3>Impacto real</h3>
+          <p>Desde el Canal hasta el hub logístico y financiero, la tecnología está transformando el país. Hay demanda especial en ciberseguridad, inteligencia artificial, análisis de datos y desarrollo de software.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRERAS -->
+  <section class="careers" id="carreras">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Opciones con futuro</span>
+        <h2>Carreras STEM e Informática con alta demanda</h2>
+        <p>Estas son algunas de las áreas más buscadas por empresas e instituciones en Panamá.</p>
+      </div>
+      <div class="careers-infographic reveal">
+        <img
+          src="img_carreras.png"
+          alt="Infografía de carreras STEM e Informática con alta demanda en Panamá: Ciberseguridad, Desarrollo de Software, Ciencia de Datos e IA, Ingeniería en Sistemas, ITSE y otras ingenierías"
+          loading="lazy"
+        />
+      </div>
+      <div class="careers-grid">
+        <div class="career-card reveal">
+          <h3>Ciberseguridad</h3>
+          <p>Protege sistemas, redes y datos. Una de las carreras más demandadas en la UTP y el sector privado.</p>
+          <span class="career-tag">Muy demandada</span>
+        </div>
+        <div class="career-card reveal">
+          <h3>Desarrollo de Software</h3>
+          <p>Crea aplicaciones web, móviles y sistemas. Full-stack y especialidades en React están en auge.</p>
+          <span class="career-tag">Alta demanda</span>
+        </div>
+        <div class="career-card reveal">
+          <h3>Ciencia de Datos e IA</h3>
+          <p>Analiza información y construye modelos de inteligencia artificial para bancos, retail y logística.</p>
+          <span class="career-tag">Emergente</span>
+        </div>
+        <div class="career-card reveal">
+          <h3>Ingeniería en Sistemas / TI</h3>
+          <p>Diseña e implementa soluciones tecnológicas completas para empresas de todos los tamaños.</p>
+          <span class="career-tag">Clásica y sólida</span>
+        </div>
+        <div class="career-card reveal">
+          <h3>Carreras técnicas (ITSE)</h3>
+          <p>Programas de ciclo corto (2 años) con alta empleabilidad: alrededor del 80 % de los egresados se inserta en el mercado laboral formal.</p>
+          <span class="career-tag">Rápida inserción</span>
+        </div>
+        <div class="career-card reveal">
+          <h3>Otras ingenierías STEM</h3>
+          <p>Industrial, Electromecánica, Biomédica, Biotecnología y más. El país también las necesita.</p>
+          <span class="career-tag">Amplias opciones</span>
+        </div>
+      </div>
+
+      <!-- ITSE HIGHLIGHT -->
+      <div class="itse-highlight reveal">
+        <div>
+          <h3>🎓 Instituto Técnico Superior Especializado (ITSE)</h3>
+          <div class="itse-badges">
+            <span class="itse-badge">Ciclo corto (2 años)</span>
+            <span class="itse-badge">Alta empleabilidad</span>
+            <span class="itse-badge">Ideal desde secundaria</span>
+          </div>
+          <p>
+            Si quieres entrar rápido al mercado laboral, el ITSE ofrece carreras técnicas en áreas tecnológicas 
+            con fuerte vinculación empresarial. Es una de las mejores opciones para jóvenes que terminan la secundaria 
+            y quieren formarse en menos tiempo, con prácticas reales y buena tasa de inserción laboral.
+          </p>
+          <a href="https://itse.ac.pa/" target="_blank" rel="noopener" class="btn btn-accent">Conocer el ITSE →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIVERSIDADES -->
+  <section id="universidades">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Dónde estudiar</span>
+        <h2>Universidades con carreras STEM e Informática</h2>
+        <p>Conoce las principales instituciones públicas y privadas de Panamá. Filtra por tipo o área de interés.</p>
+      </div>
+
+      <div class="uni-tabs" id="uniTabs">
+        <button class="uni-tab active" data-filter="all">Todas</button>
+        <button class="uni-tab" data-filter="public">Públicas</button>
+        <button class="uni-tab" data-filter="private">Privadas</button>
+      </div>
+
+      <div class="career-filter-tabs" id="careerFilterTabs">
+        <button class="career-filter-tab active" data-career="all">Todas las áreas</button>
+        <button class="career-filter-tab" data-career="software">Software / Sistemas</button>
+        <button class="career-filter-tab" data-career="cyber">Ciberseguridad / Redes</button>
+        <button class="career-filter-tab" data-career="data">Datos / IA</button>
+        <button class="career-filter-tab" data-career="engineering">Ingenierías</button>
+      </div>
+
+      <div class="uni-list" id="uniList">
+
+        <!-- UTP -->
+        <div class="uni-card" data-type="public" data-careers="software cyber data engineering">
+          <details>
+            <summary>Universidad Tecnológica de Panamá (UTP)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge public">Pública</span>
+                <span class="uni-badge">Campus principal: Ciudad de Panamá</span>
+                <span class="uni-badge">Centros regionales en 7 provincias</span>
+              </div>
+              <p>Una de las instituciones más importantes del país para estudiar carreras STEM. Su oferta está orientada a ingenierías, ciencias aplicadas, informática y desarrollo tecnológico.</p>
+              <h4>Carreras de Informática y Tecnología</h4>
+              <ul>
+                <li>Licenciatura en Ingeniería de Sistemas y Computación</li>
+                <li>Licenciatura en Ingeniería de Sistemas de Información</li>
+                <li>Licenciatura en Ingeniería de Software</li>
+                <li>Licenciatura en Ciencias de la Computación</li>
+                <li>Licenciatura en Ciberseguridad</li>
+                <li>Licenciatura en Desarrollo de Software</li>
+                <li>Licenciatura en Redes Informáticas</li>
+                <li>Técnico en Informática para la Gestión Empresarial</li>
+              </ul>
+              <h4>Otras ingenierías y ciencias</h4>
+              <ul>
+                <li>Ingeniería Civil, Eléctrica, Electrónica, Electromecánica, Industrial, Mecánica</li>
+                <li>Ingeniería Aeronáutica, Ambiental, Química, Logística, Marítima y Portuaria</li>
+                <li>Matemática y Ciencias Físicas</li>
+              </ul>
+              <p class="uni-note">Centros regionales en Coclé, Azuero, Chiriquí, Colón, Bocas del Toro, Panamá Oeste y Veraguas.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- UP -->
+        <div class="uni-card" data-type="public" data-careers="software data engineering">
+          <details>
+            <summary>Universidad de Panamá (UP)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge public">Pública</span>
+                <span class="uni-badge">Campus central Dr. Octavio Méndez Pereira</span>
+                <span class="uni-badge">Múltiples centros regionales</span>
+              </div>
+              <p>Cuenta con facultades que ofrecen formación en informática, ingeniería, matemáticas, física, química, biología y otras disciplinas científicas.</p>
+              <h4>Facultad de Informática, Electrónica y Comunicación (FIEC)</h4>
+              <ul>
+                <li>Licenciatura en Ingeniería en Informática</li>
+                <li>Licenciatura en Ingeniería Electrónica y Comunicación</li>
+                <li>Licenciatura en Desarrollo de Aplicaciones Tecnológicas</li>
+                <li>Licenciatura en Ingeniería Mecatrónica</li>
+                <li>Licenciatura en Informática para la Gestión Educativa y Empresarial</li>
+              </ul>
+              <h4>Ciencias exactas y naturales</h4>
+              <ul>
+                <li>Licenciatura en Biología, Química, Física, Matemática</li>
+                <li>Licenciatura en Ciencias de Datos</li>
+                <li>Licenciatura en Ingeniería en Estadística</li>
+              </ul>
+              <p class="uni-note">Centros regionales en Coclé, Azuero, Colón, Veraguas, Panamá Oeste, Bocas del Toro y Darién.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- UNACHI -->
+        <div class="uni-card" data-type="public" data-careers="engineering">
+          <details>
+            <summary>Universidad Autónoma de Chiriquí (UNACHI)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge public">Pública</span>
+                <span class="uni-badge">David, Chiriquí</span>
+              </div>
+              <p>Una de las principales universidades públicas del occidente panameño. Cuenta con Facultad de Ciencias Naturales y Exactas.</p>
+              <h4>Carreras científicas</h4>
+              <ul>
+                <li>Licenciatura en Biología, Física, Química</li>
+                <li>Licenciatura en Ciencias Ambientales y Recursos Naturales</li>
+                <li>Licenciatura en Ciencias y Tecnología de Alimentos</li>
+                <li>Licenciatura en Arquitectura</li>
+              </ul>
+              <p class="uni-note">Se recomienda verificar directamente la oferta vigente de programas de informática o ingeniería de software.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- UMIP -->
+        <div class="uni-card" data-type="public" data-careers="engineering">
+          <details>
+            <summary>Universidad Marítima Internacional de Panamá (UMIP)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge public">Pública</span>
+                <span class="uni-badge">Ciudad de Panamá</span>
+              </div>
+              <p>Institución especializada en ciencias marítimas, navegación, transporte e ingeniería naval. Combina ingeniería, matemáticas, física y ciencias del mar.</p>
+              <h4>Principales programas</h4>
+              <ul>
+                <li>Ingeniería Náutica en Navegación, Maquinaria Naval y Electrotecnia</li>
+                <li>Ingeniería en Transporte Marítimo e Industrias Marítimas y Portuarias</li>
+                <li>Ingeniería en Construcción Naval</li>
+                <li>Ingeniería Civil en Puertos y Canales</li>
+                <li>Biología Marina</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- ULATINA -->
+        <div class="uni-card" data-type="private" data-careers="software engineering">
+          <details>
+            <summary>Universidad Latina de Panamá (ULATINA)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">Ciudad de Panamá y sedes regionales</span>
+              </div>
+              <p>Su Facultad de Ingeniería ofrece carreras orientadas al desarrollo de sistemas computacionales, automatización y telecomunicaciones.</p>
+              <h4>Carreras STEM e Informática</h4>
+              <ul>
+                <li>Licenciatura en Ingeniería de Sistemas Informáticos</li>
+                <li>Licenciatura en Ingeniería de Sistemas Computacionales (virtual)</li>
+                <li>Licenciatura en Ingeniería Mecatrónica</li>
+                <li>Licenciatura en Ingeniería en Electrónica y Telecomunicaciones</li>
+                <li>Licenciatura en Ingeniería Biomédica e Instrumentación</li>
+              </ul>
+              <p class="uni-note">También ofrece posgrado en Big Data y Ciencia de Datos.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- UIP -->
+        <div class="uni-card" data-type="private" data-careers="software cyber">
+          <details>
+            <summary>Universidad Interamericana de Panamá (UIP)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">Vía Ricardo J. Alfaro y otras sedes</span>
+              </div>
+              <p>Facultad de Ingeniería, Arquitectura y Diseño con carreras de sistemas computacionales, redes y electrónica.</p>
+              <h4>Carreras disponibles</h4>
+              <ul>
+                <li>Licenciatura en Ingeniería de Redes y Datos</li>
+                <li>Licenciatura en Ingeniería en Sistemas Computacionales</li>
+                <li>Licenciatura en Ingeniería Electrónica y de Comunicaciones</li>
+                <li>Licenciatura en Ingeniería Industrial y de Sistemas</li>
+              </ul>
+              <p class="uni-note">Incluye contenidos relacionados con redes y certificaciones Cisco CCNA.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- UNICyT -->
+        <div class="uni-card" data-type="private" data-careers="software cyber data">
+          <details>
+            <summary>Universidad Internacional de Ciencia y Tecnología (UNICyT)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">Ciudad de Panamá</span>
+              </div>
+              <p>Oferta especialmente interesante en tecnologías emergentes, computación en la nube, programación y redes.</p>
+              <h4>Carreras de Informática y Tecnología</h4>
+              <ul>
+                <li>Licenciatura en Cloud Computing, Desarrollo de Aplicaciones Móviles y Tecnología Web</li>
+                <li>Técnico Superior en Diseño, Desarrollo y Programación de Aplicaciones Móviles</li>
+                <li>Técnico Superior en Redes de Datos</li>
+                <li>Licenciatura en Ingeniería en Redes de Comunicaciones</li>
+              </ul>
+              <h4>Posgrados destacados</h4>
+              <ul>
+                <li>Maestría en Ciencias de la Computación</li>
+                <li>Maestría en Ingeniería de Software</li>
+                <li>Doctorado en Data Science</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- OTEIMA -->
+        <div class="uni-card" data-type="private" data-careers="software cyber">
+          <details>
+            <summary>Universidad Tecnológica OTEIMA</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">David (Chiriquí) y Santiago (Veraguas)</span>
+              </div>
+              <p>Relevante para quienes viven en Chiriquí o Veraguas y desean estudiar una carrera tecnológica sin trasladarse a la capital.</p>
+              <h4>Carreras de Informática</h4>
+              <ul>
+                <li>Licenciatura en Informática con énfasis en Redes y Telecomunicaciones</li>
+                <li>Licenciatura en Informática con énfasis en Ciberseguridad</li>
+                <li>Licenciatura en Ingeniería Informática y Sistemas Electrónicos</li>
+                <li>Técnico en Informática, Redes y Telecomunicaciones</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- UMECIT -->
+        <div class="uni-card" data-type="private" data-careers="software cyber engineering">
+          <details>
+            <summary>Universidad Metropolitana de Educación, Ciencia y Tecnología (UMECIT)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">Panamá, David, Chitré, Santiago, La Chorrera</span>
+              </div>
+              <p>Facultad de Tecnología, Construcción y Medio Ambiente con formación en sistemas, programación y electrónica.</p>
+              <h4>Programas STEM</h4>
+              <ul>
+                <li>Licenciatura en Sistemas de Programación</li>
+                <li>Técnico en Ingeniería Eléctrica</li>
+                <li>Técnico en Ingeniería Electrónica y Telecomunicaciones</li>
+              </ul>
+              <h4>Posgrados</h4>
+              <ul>
+                <li>Especialización y Maestría en Ciberseguridad</li>
+                <li>Maestría en Dirección de Sistemas de Información</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- ULACEX -->
+        <div class="uni-card" data-type="private" data-careers="software engineering">
+          <details>
+            <summary>Universidad Latinoamericana de Comercio Exterior (ULACEX)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">Ciudad de Panamá</span>
+              </div>
+              <p>Ofrece carreras relacionadas con sistemas computacionales, programación e informática aplicada a empresas.</p>
+              <h4>Principales programas</h4>
+              <ul>
+                <li>Licenciatura en Ingeniería de Sistemas Computacionales e Informática</li>
+                <li>Técnico Universitario Analista Programador</li>
+                <li>Licenciatura en Ingeniería Industrial</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- USMA -->
+        <div class="uni-card" data-type="private" data-careers="engineering">
+          <details>
+            <summary>Universidad Católica Santa María La Antigua (USMA)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">Ciudad de Panamá y sedes regionales</span>
+              </div>
+              <p>Ofrece carreras de ingeniería y ciencias aplicadas, con enfoque en ingenierías tradicionales y recursos naturales.</p>
+              <h4>Carreras STEM</h4>
+              <ul>
+                <li>Licenciatura en Ingeniería Civil</li>
+                <li>Licenciatura en Ingeniería Industrial Administrativa</li>
+                <li>Licenciatura en Ingeniería en Recursos Naturales</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- HIU -->
+        <div class="uni-card" data-type="private" data-careers="software">
+          <details>
+            <summary>Humboldt International University (HIU)</summary>
+            <div class="uni-body">
+              <div class="uni-meta">
+                <span class="uni-badge private">Privada</span>
+                <span class="uni-badge">Ciudad de Panamá</span>
+              </div>
+              <p>Ofrece la Licenciatura en Ingeniería Informática y Sistemas, orientada al análisis y diseño de sistemas de información, programación e ingeniería de software.</p>
+              <p class="uni-note">Se recomienda consultar directamente con la universidad las modalidades y la vigencia de las convocatorias.</p>
+            </div>
+          </details>
+        </div>
+
+      </div>
+
+      <p style="text-align:center; margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">
+        💡 Otras instituciones que conviene investigar: Universidad del Istmo, Columbus University, UDES, UPI y UDELAS. Siempre verifica la oferta vigente.
+      </p>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video-section" id="video">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag" style="background: rgba(0,194,168,0.2); color: #7dffeb;">Mira esto</span>
+        <h2>El futuro te está esperando</h2>
+        <p>Un mensaje para jóvenes de secundaria que quieren construir el Panamá de mañana.</p>
+      </div>
+      <div class="video-wrapper reveal">
+        <video
+          id="mainVideo"
+          controls
+          playsinline
+          preload="metadata"
+          poster="video_portada.jpg"
+          style="width:100%; height:100%; object-fit:contain; display:block; background:#000;"
+          aria-label="Video principal STEM Panamá"
+        >
+          <source src="stem_panama_video.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video.
+          <a href="stem_panama_video.mp4" style="color:#00c2a8;">Descargar el video</a>
+        </video>
+      </div>
+      <p class="video-note">Video producido por el equipo del proyecto STEM Panamá · Mensaje motivacional para jóvenes de secundaria.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Interactivo</span>
+        <h2>¿Cuál carrera STEM se acerca más a ti?</h2>
+        <p>Responde 4 preguntas rápidas y descubre una recomendación orientativa.</p>
+      </div>
+      <div class="quiz-box reveal">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="progressBar"></div>
+        </div>
+        <div id="quizContent">
+          <div class="quiz-loading" id="quizLoading">
+            <div class="spinner"></div>
+            Preparando tu quiz vocacional...
+          </div>
+          <div class="quiz-question" id="questionText" style="display:none;"></div>
+          <div class="quiz-options" id="optionsContainer" style="display:none;"></div>
+        </div>
+        <div class="quiz-result" id="quizResult">
+          <div class="result-badge" id="resultBadge">Resultado</div>
+          <h3 id="resultTitle">¡Excelente!</h3>
+          <p id="resultText"></p>
+          <button class="btn btn-primary" onclick="restartQuiz()">Volver a intentar</button>
+          <div class="quiz-cta" id="quizCta">
+            <p>¿Quieres conocer universidades donde puedes estudiar esta área?</p>
+            <a href="#universidades" class="btn btn-accent" id="quizUniLink">Ver universidades →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonios">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Voces del sector</span>
+        <h2>Lo que dicen quienes ya están en STEM</h2>
+        <p>Declaraciones y perspectivas de profesionales e instituciones del ámbito tecnológico en Panamá.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <p class="testi-text">“Hay una gran demanda en carreras de inteligencia artificial, ciberseguridad, hacker ético, análisis de datos y big data en el sector bancario, construcción, turismo y logística.”</p>
+          <div class="testi-author">Anthea Villanueva</div>
+          <div class="testi-role">Subgerente de Vinculación Sectorial · ITSE (2025)</div>
+        </div>
+        <div class="testi-card reveal">
+          <p class="testi-text">“Necesitamos tener una mayor concentración de jóvenes que estén especialistas en estas carreras. Es muy importante que los que ya tienen este conocimiento se mantengan siempre actualizados porque vivimos en un contexto laboral muy cambiante.”</p>
+          <div class="testi-author">Karina Zambrano</div>
+          <div class="testi-role">Observatorio de Empleabilidad · Mitradel</div>
+        </div>
+        <div class="testi-card reveal">
+          <p class="testi-text">“El 80 % de nuestros egresados están insertos directamente al mercado laboral. Muchos inician con la práctica profesional y se quedan trabajando en las empresas.”</p>
+          <div class="testi-author">ITSE</div>
+          <div class="testi-role">Datos institucionales de empleabilidad (2024-2025)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIAS DE EGRESADOS -->
+  <section id="historias" style="background: var(--bg);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Historias reales</span>
+        <h2>Egresados y profesionales STEM en Panamá</h2>
+        <p>Ejemplos de personas que estudiaron y están aportando al desarrollo tecnológico del país.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">🔬</div>
+          <h3>Ing. Kelvin Kung · UTP</h3>
+          <p>Ingeniero eléctrico-electrónico de la Universidad Tecnológica de Panamá. En 2025 presentó la solicitud de patente del primer semiconductor nanométrico diseñado por una universidad panameña. Su chip transforma señales binarias en salidas visibles y representa un hito para la investigación local en nanoelectrónica.</p>
+          <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.6rem;">Fuente: UTP / MICI · 2025</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">💻</div>
+          <h3>Cyril Joseph · UTP</h3>
+          <p>Egresado de Análisis de Sistemas de la UTP. Fundó Bios Software, empresa panameña de software educativo (i-Mereb y Smart Académico). Con perseverancia logró crear una compañía 100 % nacional enfocada en soluciones tecnológicas para el sector educativo.</p>
+          <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.6rem;">Fuente: Revista El Tecnológico · UTP</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🎓</div>
+          <h3>Egresados ITSE</h3>
+          <p>Institución de ciclo corto con alta vinculación empresarial. Alrededor del 80 % de sus egresados se inserta en el mercado laboral formal. Muchos comienzan con prácticas y quedan contratados. Hay casos de egresados que inician sus propios emprendimientos tecnológicos.</p>
+          <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.6rem;">Fuente: ITSE / La Prensa · 2024-2025</p>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top: 1.5rem; font-size: 0.88rem; color: var(--text-muted);" class="reveal">
+        Estas historias muestran que estudiar STEM en Panamá abre puertas reales: investigación, emprendimiento y empleo de calidad.
+      </p>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Empieza hoy</span>
+        <h2>Recursos para empezar desde ya</h2>
+        <p>No necesitas esperar a graduarte. Estos sitios te ayudan a explorar y practicar gratis.</p>
+      </div>
+      <div class="resources-grid">
+        <div class="resource-card reveal">
+          <div class="resource-icon">💻</div>
+          <h3>freeCodeCamp</h3>
+          <p>Aprende programación web, JavaScript, Python y más con cursos gratuitos y proyectos prácticos.</p>
+          <a href="https://www.freecodecamp.org/espanol/" target="_blank" rel="noopener">Ir al sitio →</a>
+        </div>
+        <div class="resource-card reveal">
+          <div class="resource-icon">🧩</div>
+          <h3>Code.org</h3>
+          <p>Ideal para empezar desde cero. Cursos de programación visual y fundamentos de ciencias de la computación.</p>
+          <a href="https://code.org/" target="_blank" rel="noopener">Ir al sitio →</a>
+        </div>
+        <div class="resource-card reveal">
+          <div class="resource-icon">🎓</div>
+          <h3>ITSE</h3>
+          <p>Instituto Técnico Superior Especializado. Carreras técnicas de ciclo corto con alta empleabilidad en Panamá.</p>
+          <a href="https://itse.ac.pa/" target="_blank" rel="noopener">Conocer el ITSE →</a>
+        </div>
+        <div class="resource-card reveal">
+          <div class="resource-icon">🎯</div>
+          <h3>Becas IFARHU</h3>
+          <p>Programa de becas y créditos educativos del Estado. Revisa convocatorias para estudios técnicos y universitarios.</p>
+          <a href="https://www.ifarhu.gob.pa/" target="_blank" rel="noopener">Ver becas →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO EMPEZAR -->
+  <section id="empezar">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Pasos concretos</span>
+        <h2>¿Cómo puedes empezar desde ya?</h2>
+        <p>No necesitas esperar a graduarte de secundaria para dar el primer paso.</p>
+      </div>
+      <div class="start-grid">
+        <div class="start-card reveal">
+          <div class="start-num">1</div>
+          <h3>Explora y prueba</h3>
+          <p>Prueba programación gratuita (Scratch, Code.org, freeCodeCamp), mira videos de divulgación científica y participa en ferias o clubes de robótica.</p>
+        </div>
+        <div class="start-card reveal">
+          <div class="start-num">2</div>
+          <h3>Conoce las opciones</h3>
+          <p>Investiga la oferta de la UTP, Universidad de Panamá, ITSE y las universidades privadas. Hay licenciaturas y carreras técnicas de ciclo corto.</p>
+        </div>
+        <div class="start-card reveal">
+          <div class="start-num">3</div>
+          <h3>Prepárate académicamente</h3>
+          <p>Fortalece matemáticas, física y lógica. Busca becas (IFARHU, fundaciones) y mantente atento a campamentos tecnológicos y hackathons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>El Panamá del futuro necesita tu talento</h2>
+      <p>Estudiar STEM e Informática no es solo una decisión de carrera: es una oportunidad de transformar tu vida y contribuir al desarrollo del país.</p>
+      <a href="#quiz" class="btn btn-accent">Descubre tu camino →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">STEM Panamá</div>
+          <p style="margin-top: 0.4rem;">Micrositio motivacional para jóvenes de secundaria</p>
+        </div>
+        <div>
+          <p>Proyecto Final — Multimedia I</p>
+          <p>Universidad de Panamá · CRU Coclé</p>
+        </div>
+      </div>
+      <div class="footer-note">
+        Producto multimedia integrado · Escenario 3: Promoción de la ciencia y la tecnología · 
+        Información de universidades basada en catálogos públicos (verificar siempre la oferta vigente).<br />
+        * Cifras de demanda TI: ~6.000 profesionales/año y déficit ~50 % según declaraciones de ITSE y Observatorio de Empleabilidad del Mitradel (reportadas por TVN, abril 2025).<br />
+        ** Empleabilidad ITSE ~80 % (datos institucionales y reportes de prensa 2024-2025). Historias de egresados basadas en fuentes públicas (UTP, ITSE, medios).
+      </div>
+    </div>
+  </footer>
+
+  <!-- Music player (royalty-free ambient) -->
+  <div id="musicControl" style="position:fixed; bottom:1.6rem; left:1.6rem; z-index:900; display:flex; align-items:center; gap:0.6rem; background:rgba(15,76,129,0.92); color:white; padding:0.55rem 0.9rem; border-radius:999px; box-shadow:0 6px 20px rgba(15,76,129,0.3); font-size:0.85rem; backdrop-filter:blur(8px);">
+    <button id="musicBtn" aria-label="Reproducir o pausar música de fondo" style="background:var(--accent); border:none; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; color:#00332c;">▶</button>
+    <span style="opacity:0.9;">Música ambiente</span>
+  </div>
+  <audio id="bgMusic" loop preload="none">
+    <!-- Track royalty-free de Pixabay (Content License). Puedes reemplazar por tu archivo local. -->
+    <source src="musica_fondo.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+
+  <script>
+    // ========== NAV & MOBILE MENU ==========
+    const nav = document.getElementById('nav');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    function openMenu() {
+      navLinks.classList.add('open');
+      menuOverlay.classList.add('visible');
+      menuToggle.textContent = '✕';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      menuOverlay.classList.remove('visible');
+      menuToggle.textContent = '☰';
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    menuOverlay.addEventListener('click', closeMenu);
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // ========== ACTIVE SECTION INDICATOR ==========
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[data-section]');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navAnchors.forEach(a => {
+            a.classList.toggle('active', a.dataset.section === id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(sec => sectionObserver.observe(sec));
+
+    // ========== BACK TO TOP ==========
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 600);
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ========== SCROLL REVEAL ==========
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+
+    // ========== UNIVERSITY FILTERS ==========
+    let currentTypeFilter = 'all';
+    let currentCareerFilter = 'all';
+
+    function applyFilters() {
+      document.querySelectorAll('.uni-card').forEach(card => {
+        const typeMatch = currentTypeFilter === 'all' || card.dataset.type === currentTypeFilter;
+        const careers = (card.dataset.careers || '').split(' ');
+        const careerMatch = currentCareerFilter === 'all' || careers.includes(currentCareerFilter);
+        card.style.display = (typeMatch && careerMatch) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.uni-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.uni-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentTypeFilter = tab.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.career-filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.career-filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentCareerFilter = tab.dataset.career;
+        applyFilters();
+      });
+    });
+
+    // ========== QUIZ ==========
+    const questions = [
+      {
+        q: "¿Qué te gusta hacer más en tu tiempo libre?",
+        options: [
+          { text: "Resolver problemas, acertijos o puzzles", scores: { data: 2, cyber: 1, dev: 1 } },
+          { text: "Crear cosas (dibujos, videos, proyectos)", scores: { dev: 2, data: 1 } },
+          { text: "Entender cómo funcionan las cosas (aparatos, sistemas)", scores: { cyber: 2, eng: 2 } },
+          { text: "Ayudar a otros a resolver dudas o explicar temas", scores: { data: 1, eng: 1 } }
+        ]
+      },
+      {
+        q: "Si tuvieras que elegir un superpoder tecnológico, ¿cuál sería?",
+        options: [
+          { text: "Predecir el futuro con datos", scores: { data: 3 } },
+          { text: "Crear aplicaciones que usa mucha gente", scores: { dev: 3 } },
+          { text: "Proteger a las personas de amenazas digitales", scores: { cyber: 3 } },
+          { text: "Diseñar sistemas que hagan el mundo más eficiente", scores: { eng: 3 } }
+        ]
+      },
+      {
+        q: "¿Qué materia se te da mejor o te interesa más?",
+        options: [
+          { text: "Matemáticas y estadísticas", scores: { data: 2, eng: 1 } },
+          { text: "Informática / computación", scores: { dev: 2, cyber: 1 } },
+          { text: "Física o ciencias exactas", scores: { eng: 2, cyber: 1 } },
+          { text: "Lógica y razonamiento", scores: { cyber: 2, data: 1, dev: 1 } }
+        ]
+      },
+      {
+        q: "¿Cómo te imaginas trabajando en 10 años?",
+        options: [
+          { text: "Analizando información para tomar mejores decisiones", scores: { data: 3 } },
+          { text: "Programando productos digitales innovadores", scores: { dev: 3 } },
+          { text: "Defendiendo sistemas y datos importantes", scores: { cyber: 3 } },
+          { text: "Liderando proyectos de ingeniería o tecnología", scores: { eng: 3 } }
+        ]
+      }
+    ];
+
+    const results = {
+      data: {
+        title: "Ciencia de Datos / Inteligencia Artificial",
+        text: "Te gusta encontrar patrones y usar información para decidir mejor. En Panamá hay gran demanda de analistas de datos e especialistas en IA, especialmente en banca, retail y logística. ¡Puedes ser parte de esa transformación!",
+        careerFilter: "data"
+      },
+      dev: {
+        title: "Desarrollo de Software",
+        text: "Disfrutas crear y construir. El desarrollo de software (web, móvil, full-stack) es una de las áreas con más oportunidades y flexibilidad laboral en el país. Hay espacio para tu creatividad.",
+        careerFilter: "software"
+      },
+      cyber: {
+        title: "Ciberseguridad",
+        text: "Te atrae proteger y entender sistemas. La ciberseguridad es actualmente una de las carreras más demandadas en la UTP y en el mercado laboral panameño. Tu perfil es muy valorado.",
+        careerFilter: "cyber"
+      },
+      eng: {
+        title: "Ingeniería / Sistemas",
+        text: "Te interesa entender y diseñar sistemas completos. Las ingenierías (Sistemas, Industrial, Electromecánica, etc.) siguen siendo pilares del desarrollo tecnológico del país. ¡Hay muchas rutas para ti!",
+        careerFilter: "engineering"
+      }
+    };
+
+    let currentQ = 0;
+    let scores = { data: 0, dev: 0, cyber: 0, eng: 0 };
+    let isAnimating = false;
+
+    function showQuestion() {
+      const q = questions[currentQ];
+      const qEl = document.getElementById('questionText');
+      const container = document.getElementById('optionsContainer');
+
+      qEl.style.opacity = '0';
+      qEl.style.transform = 'translateY(8px)';
+      container.style.opacity = '0';
+
+      setTimeout(() => {
+        qEl.textContent = q.q;
+        container.innerHTML = '';
+        q.options.forEach(opt => {
+          const div = document.createElement('div');
+          div.className = 'quiz-option';
+          div.textContent = opt.text;
+          div.onclick = () => selectOption(opt.scores, div);
+          container.appendChild(div);
+        });
+        qEl.style.display = 'block';
+        container.style.display = 'flex';
+        qEl.style.opacity = '1';
+        qEl.style.transform = 'translateY(0)';
+        container.style.opacity = '1';
+        document.getElementById('progressBar').style.width = ((currentQ) / questions.length * 100) + '%';
+        isAnimating = false;
+      }, 220);
+    }
+
+    function selectOption(optionScores, el) {
+      if (isAnimating) return;
+      isAnimating = true;
+      el.classList.add('selected');
+      for (let key in optionScores) scores[key] += optionScores[key];
+      setTimeout(() => {
+        currentQ++;
+        if (currentQ < questions.length) showQuestion();
+        else showResult();
+      }, 380);
+    }
+
+    function showResult() {
+      document.getElementById('quizContent').style.display = 'none';
+      document.getElementById('quizResult').classList.add('active');
+      document.getElementById('progressBar').style.width = '100%';
+      let maxScore = 0, winner = 'dev';
+      for (let key in scores) if (scores[key] > maxScore) { maxScore = scores[key]; winner = key; }
+      const res = results[winner];
+      document.getElementById('resultBadge').textContent = res.title;
+      document.getElementById('resultTitle').textContent = 'Tu perfil se acerca a:';
+      document.getElementById('resultText').textContent = res.text;
+
+      // Link to universities with career filter
+      const uniLink = document.getElementById('quizUniLink');
+      uniLink.onclick = (e) => {
+        // Activate career filter
+        document.querySelectorAll('.career-filter-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.career === res.careerFilter);
+        });
+        currentCareerFilter = res.careerFilter;
+        applyFilters();
+      };
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      scores = { data: 0, dev: 0, cyber: 0, eng: 0 };
+      isAnimating = false;
+      document.getElementById('quizContent').style.display = 'block';
+      document.getElementById('quizResult').classList.remove('active');
+      document.getElementById('questionText').style.display = 'none';
+      document.getElementById('optionsContainer').style.display = 'none';
+      document.getElementById('quizLoading').style.display = 'block';
+      document.getElementById('progressBar').style.width = '0%';
+      setTimeout(() => {
+        document.getElementById('quizLoading').style.display = 'none';
+        showQuestion();
+      }, 600);
+    }
+
+    // Initial quiz load with short loading
+    setTimeout(() => {
+      document.getElementById('quizLoading').style.display = 'none';
+      showQuestion();
+    }, 700);
+
+    // ========== BACKGROUND MUSIC (royalty-free) ==========
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+    if (bgMusic && musicBtn) {
+      bgMusic.volume = 0.28; // volumen moderado
+      musicBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          bgMusic.pause();
+          musicBtn.textContent = '▶';
+          isPlaying = false;
+        } else {
+          bgMusic.play().then(() => {
+            musicBtn.textContent = '❚❚';
+            isPlaying = true;
+          }).catch(() => {
+            // Algunos navegadores bloquean autoplay; el usuario ya hizo clic
+            musicBtn.textContent = '▶';
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
